@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-  Interactive OwpenGram Android build helper for Windows.
+  Interactive MAXGRAM Android build helper for Windows.
 
 .DESCRIPTION
   Patches server DC options and API credentials, updates submodules,
@@ -551,7 +551,7 @@ function Get-GradleInstallTask([hashtable]$Cfg) {
 
 function Get-ApkPath([hashtable]$Cfg) {
     $folder = if ($Cfg.BuildType -eq 'release') { 'release' } else { 'debug' }
-    return Join-Path $RepoRoot "TMessagesProj_App\build\outputs\apk\afat\$folder\app.apk"
+    return Join-Path $RepoRoot "TMessagesProj_App\build\outputs\apk\afat\$folder\MAXGRAM.apk"
 }
 
 function Start-GradleBuild {
@@ -772,7 +772,7 @@ try {
         Write-WarnMsg "Repo root: $RepoRoot"
     }
 
-    Write-Title 'OwpenGram Android - interactive Windows build'
+    Write-Title 'MAXGRAM Android - interactive Windows build'
     Write-Host "Repository: $RepoRoot"
 
     $script:Cfg = Load-Config

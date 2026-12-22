@@ -1,0 +1,99 @@
+name: Build MAXGRAM APK
+
+on:
+  push:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build standalone APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Initialize pinned submodules
+        run: |
+          for attempt in 1 2 3; do
+            if git submodule update --init --recursive; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep "$((attempt * 15))"
+          done
+
+      - name: Verify submodules are initialized at pinned revisions
+        run: |
+          git submodule status --recursive
+          if git submodule status --recursive | grep -Eq '^[-+U]'; then
+            echo "A submodule is uninitialized or not at its pinned revision." >&2
+            exit 1
+          fi
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android build tools
+        run: |
+          sdkmanager --install \
+            "platform-tools" \
+            "platforms;android-36" \
+            "build-tools;36.0.0" \
+            "ndk;27.2.12479018" \
+            "cmake;3.22.1"
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v4
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Generate temporary CI signing key
+        run: |
+          umask 077
+          mkdir -p TMessagesProj/config
+          keytool -genkeypair -noprompt \
+            -keystore TMessagesProj/config/release.keystore \
+            -storepass android \
+            -alias androidkey \
+            -keypass android \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=MAXGRAM CI, OU=CI, O=MAXGRAM, L=CI, ST=CI, C=US"
+
+      - name: Build MAXGRAM APK
+        run: ./gradlew --no-daemon --stacktrace :TMessagesProj_AppStandalone:assembleAfatStandalone
+
+      - name: Verify APK archive
+        run: |
+          test -s TMessagesProj_AppStandalone/build/outputs/apk/afat/standalone/MAXGRAM.apk
+          unzip -t TMessagesProj_AppStandalone/build/outputs/apk/afat/standalone/MAXGRAM.apk >/dev/null
+
+      - name: Upload MAXGRAM APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MAXGRAM
+          path: TMessagesProj_AppStandalone/build/outputs/apk/afat/standalone/MAXGRAM.apk
+          if-no-files-found: error
+          retention-days: 30

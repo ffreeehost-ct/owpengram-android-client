@@ -4567,17 +4567,23 @@ public class Theme {
             int dayOfMonth = calendar.get(Calendar.DAY_OF_MONTH);
             int minutes = calendar.get(Calendar.MINUTE);
             int hour = calendar.get(Calendar.HOUR_OF_DAY);
-            if (monthOfYear == 0 && dayOfMonth == 1 && hour <= 23) {
+            // Keep the holiday mark visible through the winter break; animate snow near New Year.
+            if ((monthOfYear == 11 && dayOfMonth >= 24) || (monthOfYear == 0 && dayOfMonth <= 2)) {
                 canStartHolidayAnimation = true;
             } else {
                 canStartHolidayAnimation = false;
             }
-            if (dialogs_holidayDrawable == null) {
-                if (monthOfYear == 11 && dayOfMonth >= (BuildVars.DEBUG_PRIVATE_VERSION ? 29 : 31) && dayOfMonth <= 31 || monthOfYear == 0 && dayOfMonth == 1) {
+            boolean winterHoliday = (monthOfYear == 11 && dayOfMonth >= 20) || (monthOfYear == 0 && dayOfMonth <= 7);
+            if (winterHoliday) {
+                if (dialogs_holidayDrawable == null) {
                     dialogs_holidayDrawable = ApplicationLoader.applicationContext.getResources().getDrawable(R.drawable.newyear);
                     dialogs_holidayDrawableOffsetX = -dp(3);
                     dialogs_holidayDrawableOffsetY = -dp(-7);
                 }
+            } else {
+                dialogs_holidayDrawable = null;
+                dialogs_holidayDrawableOffsetX = 0;
+                dialogs_holidayDrawableOffsetY = 0;
             }
         }
         return dialogs_holidayDrawable;

@@ -229,7 +229,7 @@ function Invoke-Gradle([string]$Task, [string]$Label) {
 
 try {
     Write-Host ''
-    Write-Host 'OwpenGram Android build' -ForegroundColor Cyan
+    Write-Host 'MAXGRAM Android build' -ForegroundColor Cyan
     Write-Host "Repo: $RepoRoot"
     Write-Host 'Tip: run build-android.bat from cmd or PowerShell (not Git Bash).' -ForegroundColor DarkGray
 
@@ -249,7 +249,7 @@ try {
     $ApkBuildTypeDir = if ($BuildType -eq 'release') { 'standalone' } else { 'debug' }
     $BuildTypeCap  = (Get-Culture).TextInfo.ToTitleCase($ApkBuildTypeDir)  # debug->Debug / standalone->Standalone
     $GradleTask    = "${GradleModule}:assembleAfat$BuildTypeCap"
-    $ApkPath = Join-Path $RepoRoot "TMessagesProj_AppStandalone\build\outputs\apk\afat\$ApkBuildTypeDir\app.apk"
+    $ApkPath = Join-Path $RepoRoot "TMessagesProj_AppStandalone\build\outputs\apk\afat\$ApkBuildTypeDir\MAXGRAM.apk"
 
     Write-Ok "Build type: $BuildType"
 
