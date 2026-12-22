@@ -68,6 +68,20 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Generate temporary CI signing key
+        run: |
+          umask 077
+          mkdir -p TMessagesProj/config
+          keytool -genkeypair -noprompt \
+            -keystore TMessagesProj/config/release.keystore \
+            -storepass android \
+            -alias androidkey \
+            -keypass android \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=MAXGRAM CI, OU=CI, O=MAXGRAM, L=CI, ST=CI, C=US"
+
       - name: Build MAXGRAM APK
         run: ./gradlew --no-daemon --stacktrace :TMessagesProj_AppStandalone:assembleAfatStandalone
 
