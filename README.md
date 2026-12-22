@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="media/readme/owpengram_splash.png" alt="OwpenGram" width="440">
+  <img src="media/readme/maxgram_splash.svg" alt="MAXGRAM" width="440">
 </p>
 
-# 🤖 OwpenGram for Android
+# 🤖 MAXGRAM for Android
 
 **One familiar app. Any server you trust.**
 
-OwpenGram for Android is a multi-server messenger built on a fast, familiar
+MAXGRAM for Android is a multi-server messenger built on a fast, familiar
 experience. Use the official network, your own private server, or any community
 node — each account independent, all in one app. Private by design, comfortable
 to use, and free from lock-in.
@@ -19,7 +19,7 @@ to use, and free from lock-in.
 > 🔗 Built on **MTProto API layer 233**, on top of Telegram for Android `v13.2.1`.
 
 <p align="center">
-  <img src="media/readme/android_hero.png" alt="OwpenGram for Android — chats and calls" width="820">
+  <img src="media/readme/android_hero.png" alt="MAXGRAM for Android — chats and calls" width="820">
 </p>
 
 ---

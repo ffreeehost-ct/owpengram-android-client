@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="maxgram_navy">#0B3557</color>
+    <color name="maxgram_navy_dark">#08283F</color>
+    <color name="maxgram_aqua">#087B8C</color>
+    <color name="maxgram_purple">#533C8B</color>
+    <color name="maxgram_teal">#16798E</color>
+    <color name="maxgram_night">#253047</color>
     <color name="divider">#dcdcdc</color>
     <color name="widget_name">#212121</color>
     <color name="widget_badge">#ffffff</color>
